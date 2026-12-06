@@ -92,7 +92,7 @@ public class CriaOponentes : MonoBehaviour
     {
         personagemList[0].eOponente = true;
 
-        salvaJogoPC.SalvaOponenteEscolhido(personagemList[0].id, personagemList[0].eOponente, personagemList[0].nome, personagemList[0].pais, especieDominanteSortiada, especieRecessivaSortiada);
+        salvaJogoPC.SalvaOponenteEscolhido(personagemList[0].id, personagemList[0].eOponente, personagemList[0].nome, personagemList[0].pais, especieDominanteSortiada, especieRecessivaSortiada, 0,1,2,3);
 
         Debug.Log($"Oponente ID: {personagemList[0].id} com o nome : {personagemList[0].nome} foi criado com sucesso!");
     }
@@ -100,7 +100,7 @@ public class CriaOponentes : MonoBehaviour
     {
         personagemList[1].eOponente = true;
 
-        salvaJogoPC.SalvaOponenteEscolhido(personagemList[1].id, personagemList[1].eOponente, personagemList[1].nome, personagemList[1].pais, especieDominanteSortiada, especieRecessivaSortiada);
+        salvaJogoPC.SalvaOponenteEscolhido(personagemList[1].id, personagemList[1].eOponente, personagemList[1].nome, personagemList[1].pais, especieDominanteSortiada, especieRecessivaSortiada,0,1,2,3);
 
         Debug.Log($"Oponente ID: {personagemList[1].id} com o nome : {personagemList[1].nome} foi criado com sucesso!");
     }
@@ -108,7 +108,7 @@ public class CriaOponentes : MonoBehaviour
     {
         personagemList[2].eOponente = true;
 
-        salvaJogoPC.SalvaOponenteEscolhido(personagemList[2].id, personagemList[2].eOponente, personagemList[2].nome, personagemList[2].pais, especieDominanteSortiada, especieRecessivaSortiada);
+        salvaJogoPC.SalvaOponenteEscolhido(personagemList[2].id, personagemList[2].eOponente, personagemList[2].nome, personagemList[2].pais, especieDominanteSortiada, especieRecessivaSortiada, 0,1,2,3);
 
         Debug.Log($"Oponente ID: {personagemList[2].id} com o nome : {personagemList[2].nome} foi criado com sucesso!");
     }
@@ -116,7 +116,7 @@ public class CriaOponentes : MonoBehaviour
     {
         personagemList[3].eOponente = true;
 
-        salvaJogoPC.SalvaOponenteEscolhido(personagemList[3].id, personagemList[3].eOponente, personagemList[3].nome, personagemList[3].pais, especieDominanteSortiada, especieRecessivaSortiada);
+        salvaJogoPC.SalvaOponenteEscolhido(personagemList[3].id, personagemList[3].eOponente, personagemList[3].nome, personagemList[3].pais, especieDominanteSortiada, especieRecessivaSortiada, 0, 1, 2, 3);
 
         Debug.Log($"Oponente ID: {personagemList[3].id} com o nome : {personagemList[3].nome} foi criado com sucesso!");
     }

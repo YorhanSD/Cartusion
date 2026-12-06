@@ -4,8 +4,8 @@ public class CasaDaCarta : MonoBehaviour
 {
     public CartaDaCena estaCarta;
 
-    private Casa casaAntiga;
-    private Casa casaAtual; //CASA QUE A CARTA SAI POR UM CURDO PERIODO DE TEMPO, MAS VOLTA LOGO DEPOIS.
+    [SerializeField] private Casa casaAntiga;
+    [SerializeField] private Casa casaAtual; //CASA QUE A CARTA SAI POR UM CURDO PERIODO DE TEMPO, MAS VOLTA LOGO DEPOIS.
     
     void Start()
     {

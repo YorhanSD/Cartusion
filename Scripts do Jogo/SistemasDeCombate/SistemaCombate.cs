@@ -29,6 +29,8 @@ public class SistemaCombate : MonoBehaviour
 
     public VerificaCouraca verificaCouraca;
 
+    public TurnoOponente turnoOponente;
+
     
     public void Start()
     {
@@ -50,6 +52,8 @@ public class SistemaCombate : MonoBehaviour
 
         bancoDeAtaques = GetComponent<BancoDeAtaques>();
 
+        turnoOponente = GetComponent<TurnoOponente>();
+
         //controlePontos = FindObjectOfType<ControlePontos>();
     }
 
@@ -60,7 +64,7 @@ public class SistemaCombate : MonoBehaviour
 
         if (ataca == null || defende == null) return;
 
-        if (controlaTurnos.turnoOponente == false && ataca.CompareTag("Carta Jogador") && defende.CompareTag("Carta Oponente"))
+        if (turnoOponente.GetTurnoOponente() == false && ataca.CompareTag("Carta Jogador") && defende.CompareTag("Carta Oponente"))
         {
             verificaCouraca.AplicaDanoACouraca(ataca, defende);
             verificaDanoPorReacao.DanoPorReacao(ataca, defende);
@@ -75,13 +79,14 @@ public class SistemaCombate : MonoBehaviour
                 Debug.LogError($"Carta {defende.printNome} está sem UI ligada!");
             }
 
+            defende.estado.SetCartaSendoAtacada(true);
             AplicaEfeitosNoDefensor(ataca, defende);
             AplicaEfeitosNoAtacante(ataca);
             VerificaMortePorBatalha(ataca, defende);
             ataca.estado.SetCartaEstaAtacando(false);
-            defende.estado.SetCartaSendoAtacada(true);
+
         }
-        else if (controlaTurnos.turnoOponente == true && ataca.CompareTag("Carta Oponente") && defende.CompareTag("Carta Jogador"))
+        else if (turnoOponente.GetTurnoOponente() == true && ataca.CompareTag("Carta Oponente") && defende.CompareTag("Carta Jogador"))
         {;
             verificaCouraca.AplicaDanoACouraca(ataca, defende);
             verificaDanoPorReacao.DanoPorReacao(ataca, defende);
@@ -96,14 +101,15 @@ public class SistemaCombate : MonoBehaviour
                 Debug.LogError($"Carta {defende.printNome} está sem UI ligada!");
             }
 
+            defende.estado.SetCartaSendoAtacada(true);
             AplicaEfeitosNoDefensor(ataca, defende);
             AplicaEfeitosNoAtacante(ataca);
             VerificaMortePorBatalha(ataca, defende);
             ataca.estado.SetCartaEstaAtacando(false);
-            defende.estado.SetCartaSendoAtacada(true);
+
         }
     }
-    void AplicaEfeitosNoAtacante(CartaDaCena atacante)
+    public void AplicaEfeitosNoAtacante(CartaDaCena atacante)
     {
         foreach (Ataque ataque in atacante.listaAtaque)
         {
@@ -267,9 +273,14 @@ public class SistemaCombate : MonoBehaviour
 
     public void RemoveAtaquesDaLista(CartaDaCena _cartaQueMorreu)
     {
-        foreach(Ataque ataque in bancoDeAtaques.geralAtaqueLista)
+        for (int i = bancoDeAtaques.geralAtaqueLista.Count - 1; i >= 0; i--)
         {
-            if(ataque.id == _cartaQueMorreu.listaAtaque[0].id)
+            Ataque ataque = bancoDeAtaques.geralAtaqueLista[i];
+
+            if (ataque == null)
+                continue;
+
+            if (ataque.id == _cartaQueMorreu.listaAtaque[0].id)
             {
                 bancoDeAtaques.geralAtaqueLista.Remove(ataque);
             }

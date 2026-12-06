@@ -43,7 +43,7 @@ public class SalvaJogoPC : MonoBehaviour
         SalvaOponente oponenteEscolhido = OponenteSalvo();
     }
 
-    public void SalvaOponenteEscolhido(int _id, bool _eOponente, string _nome, string _pais, string _especieRecessiva, string _especieDominante)
+    public void SalvaOponenteEscolhido(int _id, bool _eOponente, string _nome, string _pais, string _especieRecessiva, string _especieDominante, int _c0, int _c1, int _c2, int _c3)
     {
         SalvaOponente newSave = new SalvaOponente();
         newSave.SetOponenteEscolhido(_id);
@@ -52,10 +52,16 @@ public class SalvaJogoPC : MonoBehaviour
         newSave.SetPais(_pais);
         newSave.SetEspecieRecessiva(_especieRecessiva);
         newSave.SetEspecieDominente(_especieDominante);
+
+        newSave.SetPrimeiraCarta(_c0);
+        newSave.SetSegundaCarta(_c1);
+        newSave.SetTerceiraCarta(_c2);
+        newSave.SetQuartaCarta(_c3);
+
         SalvaOponente(newSave);
     }
  
-    public void SalvaPersonagemEscolhido(int _id, string _nome, string _pais, string _especieRecessiva, string _especieDominante)
+    public void SalvaPersonagemEscolhido(int _id, string _nome, string _pais, string _especieRecessiva, string _especieDominante, int _c0, int _c1, int _c2, int _c3)
     {
         SalvaEscolhaPersonagem newSave = new SalvaEscolhaPersonagem();
         newSave.SetPersonagemEscolhido(_id);
@@ -63,6 +69,12 @@ public class SalvaJogoPC : MonoBehaviour
         newSave.SetPais(_pais);
         newSave.SetEspecieRecessiva(_especieRecessiva);
         newSave.SetEspecieDominente(_especieDominante);
+
+        newSave.SetPrimeiraCarta(_c0);
+        newSave.SetSegundaCarta(_c1);
+        newSave.SetTerceiraCarta(_c2);
+        newSave.SetQuartaCarta(_c3);
+
         Salvar(newSave);
     }
 

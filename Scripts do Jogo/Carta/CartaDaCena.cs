@@ -18,6 +18,7 @@ public class CartaDaCena : MonoBehaviour
     public int printAtaque;
     public int printCouraca;
     public int printReacao;
+    public string printPatente;
     public int printAtaqueSelecionadoID;
 
     [SerializeField] private RectTransform reactTransform;
@@ -59,7 +60,13 @@ public class CartaDaCena : MonoBehaviour
     {
         casaDaCarta = GetComponent<CasaDaCarta>();
     }
-
+    public void ResetarTodosOsAtributosDaCarta(CartaOriginal _cartaResetada)
+    {
+        dados.ataqueAtual = _cartaResetada.ataqueOriginal;
+        dados.reacao = _cartaResetada.reacaoOriginal;
+        dados.vidaAtual = _cartaResetada.vida;
+        dados.couracaAtual = _cartaResetada.couracaAtual;
+    }
     public void GravaUI(CartaRuntime _cartaRuntime)
     {
         uiCarta.AtualizarUI(_cartaRuntime);
@@ -75,6 +82,7 @@ public class CartaDaCena : MonoBehaviour
         printCouraca = _cartaRuntime.couracaAtual;
         printReacao = _cartaRuntime.reacao;
         printAtaqueSelecionadoID = _cartaRuntime.ataqueSelecionado_ID;
+        printPatente = _cartaRuntime.patente;
         printNomeAtaqueSelecionado = _cartaRuntime.nomeAtaqueSelecionado;
     }
 }

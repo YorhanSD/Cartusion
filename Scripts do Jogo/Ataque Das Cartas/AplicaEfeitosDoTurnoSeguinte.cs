@@ -58,9 +58,9 @@ public class AplicaEfeitosDoTurnoSeguinte : MonoBehaviour
                 {
                     if (carta.dados.vidaAtual > 0)
                     {
-                        carta.dados.couracaAtual -= 20;
+                        carta.dados.couracaAtual -= 10;
 
-                        controleDeDano.CriaPainelDano(carta.transform, 20);
+                        controleDeDano.CriaPainelDano(carta.transform, 10);
 
                         controleDeDano.CriaPainelEfeitoDoAtaque(carta.transform, "Queimando");
                     }
@@ -69,9 +69,9 @@ public class AplicaEfeitosDoTurnoSeguinte : MonoBehaviour
                 {
                     if (carta.dados.vidaAtual > 0)
                     {
-                        carta.dados.vidaAtual -= 10;
+                        carta.dados.vidaAtual -= 5;
 
-                        controleDeDano.CriaPainelDano(carta.transform, 10);
+                        controleDeDano.CriaPainelDano(carta.transform, 5);
 
                         controleDeDano.CriaPainelEfeitoDoAtaque(carta.transform, "Queimando");
 
@@ -107,9 +107,9 @@ public class AplicaEfeitosDoTurnoSeguinte : MonoBehaviour
             {
                 if (carta.dados.vidaAtual > 0 && carta != null)
                 {
-                    carta.dados.vidaAtual -= 20;
+                    carta.dados.vidaAtual -= 5;
 
-                    controleDeDano.CriaPainelDano(carta.gameObject.transform, 20);
+                    controleDeDano.CriaPainelDano(carta.gameObject.transform, 5);
                     controleDeDano.CriaPainelEfeitoDoAtaque(carta.gameObject.transform, "Sangrando");
 
                     if (carta.dados.vidaAtual <= 0)

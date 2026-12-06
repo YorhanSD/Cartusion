@@ -26,6 +26,8 @@ public class UICard : MonoBehaviour
 
     public int ataqueUI;
 
+    public string patenteUI;
+
     public TextMeshProUGUI nomeTMPRO;
 
     public TextMeshProUGUI ataqueTMPRO;
@@ -40,6 +42,8 @@ public class UICard : MonoBehaviour
 
     public TextMeshProUGUI reacaoTMPRO;
 
+    public TextMeshProUGUI patenteTMPRO;
+
     public TextMeshProUGUI ataqueSelecionadoTMPRO;
 
     public CartaRuntime cartaRuntime;
@@ -48,17 +52,19 @@ public class UICard : MonoBehaviour
     {
         nomeAtaqueSelecionadoUI = _carta.nomeAtaqueSelecionado;
 
-        barraCouraca.value = _carta.couracaAtual;
-        barraCouraca.maxValue = _carta.couracaMaxima;
-
         barraVida.maxValue = _carta.vidaMaxima;
         barraVida.value = _carta.vidaAtual;
 
         vidaMAX = _carta.vidaMaxima;
         vidaAtual = _carta.vidaAtual;
 
-        couracaMAX = _carta.couracaMaxima;
         couracaAtual = _carta.couracaAtual;
+        couracaMAX = _carta.couracaMaxima;
+
+        barraCouraca.maxValue = _carta.couracaMaxima;
+        barraCouraca.value = _carta.couracaAtual;
+
+        patenteUI = _carta.patente;
 
         if (vidaAtualTMPRO != null && vidaMaximaTMPRO != null && couracaAtualTMPRO != null)
         {
@@ -72,13 +78,14 @@ public class UICard : MonoBehaviour
             Debug.Log(this.gameObject.name + " tem componentes nulos");
         }
 
-        if (nomeTMPRO != null && ataqueTMPRO != null && couracaAtualTMPRO != null && reacaoTMPRO != null && ataqueSelecionadoTMPRO != null)
+        if (nomeTMPRO != null && ataqueTMPRO != null && couracaAtualTMPRO != null && reacaoTMPRO != null && ataqueSelecionadoTMPRO != null && patenteTMPRO != null)
         {
             nomeTMPRO.text = _carta.nome;
             ataqueTMPRO.text = $"AT {_carta.ataqueAtual.ToString()}";
             couracaAtualTMPRO.text = $"{_carta.couracaAtual.ToString()}";
             reacaoTMPRO.text = $"RE {_carta.reacao.ToString()}";
             ataqueSelecionadoTMPRO.text = $"{_carta.nomeAtaqueSelecionado.ToString()}";
+            patenteTMPRO.text = $"{_carta.patente}";
         }
         else
         {

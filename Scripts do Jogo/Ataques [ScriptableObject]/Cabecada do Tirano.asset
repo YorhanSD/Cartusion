@@ -14,14 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ataque
   id: 0
   nome: "Cabe\xE7ada do Tirano"
-  descricao: "Uma cabe\xE7ada pot\xEAnte, capaz de estontear qualquer um que tente
-    a sorte em confrontar esse poderoso movimento.\n\nA criatura atingida n\xE3o
-    poder\xE1 atacar no proximo turno."
+  descricao: "A criatura atingida n\xE3o poder\xE1 atacar ou mover-se no proximo
+    turno."
+  regras: 
   especie: Extinto
   imuneReacao: 0
   ignoraCouraca: 0
   nocauteia: 1
-  arremeco: 0
   sangramento: 0
   queimadura: 0
   removeCouraca: 0
+  virose: 0
+  repulsao: 0
+  avancar: 0

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Osman
   m_EditorClassIdentifier: Assembly-CSharp::Personagem
   id: 2
+  eOponente: 0
   fotoPersonagem: {fileID: 0}
   nome: Osman
   sobrinome: "Kili\xE7"
@@ -28,3 +29,8 @@ MonoBehaviour:
     voc\xEA se perca no seu pr\xF3prio jogo.\r\n"
   elencoDominante: Tenebroso
   elencoRecessivo: 0
+  listaDeCartaDinamicas:
+  - {fileID: 11400000, guid: c8b378e1603f0c8429e40906e577565c, type: 2}
+  - {fileID: 11400000, guid: 7211e4ef403898345992c815ae020e18, type: 2}
+  - {fileID: 11400000, guid: 5c7cb37f6dc18a0488e8d4671cec1573, type: 2}
+  - {fileID: 11400000, guid: 0b6e8c827c15f1b4cbae27190aa5359b, type: 2}

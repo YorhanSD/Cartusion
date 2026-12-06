@@ -9,11 +9,14 @@ public class CartaRuntime
     public string nome;
     public string nomeAtaqueSelecionado;
     public int ataqueAtual;
+    public int ataqueOriginal;
     public int vidaAtual;
     public int vidaMaxima;
     public int couracaAtual;
     public int couracaMaxima;
     public int reacao;
+    public int reacaoOriginal;
+    public string patente;
     public int ataqueSelecionado_ID;
 
     public CartaDaCena cartaCena;
@@ -28,11 +31,14 @@ public class CartaRuntime
         especieSelecionada = cartaOriginal.especie.ToString();
         nome = cartaOriginal.nome;
         ataqueAtual = cartaOriginal.ataque;
+        ataqueOriginal = cartaOriginal.ataqueOriginal;
         vidaAtual = cartaOriginal.vida;
         vidaMaxima = cartaOriginal.vidaMaxima;
         couracaAtual = cartaOriginal.couracaAtual;
         couracaMaxima = cartaOriginal.couracaMaxima;
         reacao = cartaOriginal.reacao;
+        reacaoOriginal = cartaOriginal.reacaoOriginal;
+        patente = cartaOriginal.patente;
         ataqueSelecionado_ID = cartaOriginal.ataqueSelecionado_ID;
         nomeAtaqueSelecionado = cartaOriginal.nomeAtaqueSelecionado;
     }

@@ -18,10 +18,14 @@ MonoBehaviour:
   especieDominante: 0
   especieRecessiva: 0
   nome: Alien Absoluto
+  nomeAtaqueSelecionado: 
   vida: 160
   vidaMaxima: 160
   ataque: 160
-  couraca: 160
+  ataqueOriginal: 160
+  couracaAtual: 160
   couracaMaxima: 160
   reacao: 160
-  lucidez: 160
+  reacaoOriginal: 160
+  patente: '>'
+  ataqueSelecionado_ID: 0

@@ -22,7 +22,10 @@ MonoBehaviour:
   vida: 50
   vidaMaxima: 50
   ataque: 50
+  ataqueOriginal: 50
   couracaAtual: 50
   couracaMaxima: 50
   reacao: 50
+  reacaoOriginal: 50
+  patente: '>'
   ataqueSelecionado_ID: 0

@@ -23,7 +23,6 @@ public class Casa : MonoBehaviour
     [SerializeField] private int ultimoID;
     [SerializeField] private bool alfandega = false;
 
-
     [Obsolete]
     public void Start()
     {
@@ -112,22 +111,15 @@ public class Casa : MonoBehaviour
     }
     public void OnTriggerExit2D(Collider2D carta)
     {
+        if (carta.CompareTag("Bloqueador"))
+        {
+            return;
+        }
+
         if (carta.CompareTag("Carta Jogador") || carta.CompareTag("Carta Oponente"))
         {
             CartaDaCena _carta = carta.GetComponent<CartaDaCena>();
-
-            //Debug.Log(
-                //$"OnTriggerExit2D | Casa: {GetPosicaoCasa()} | " +
-                //$"Carta: {_carta.dados.nome} | " +
-                //$"ID: {_carta.dados.ID} | " +
-                //$"Atacando: {_carta.estado.GetCartaEstaAtacando()} | " +
-                //$"Sendo atacada: {_carta.estado.GetCartaEstaSendoAtacada()} | " +
-                //$"Avançando: {_carta.estado.GetCartaEstaAvancando()}"
-            //);
-
-            if (_carta.estado.GetCartaEstaSendoAtacada() == true)
-                return;
-
+           
             if (_carta.estado.GetCartaEstaAtacando() == true)
                 return;
 
@@ -154,7 +146,7 @@ public class Casa : MonoBehaviour
         }
         else if (_cartaEntrando.CompareTag("Carta Jogador"))
         {
-            if (GetIDCartaOcupante() != -1 && GetCaseOcupadoOponente() == true)//Quando uma carta do jogador entra na casa e já tem uma carta do oponente então:
+            if (GetIDCartaOcupante() != -1 && GetCaseOcupadoOponente() == true) //Quando uma carta do jogador entra na casa e já tem uma carta do oponente então:
             {
                 _cartaEntrando.estado.SetCartaEstaAtacando(true);
 
@@ -198,7 +190,7 @@ public class Casa : MonoBehaviour
 
         coroutineEntrada = null;
     }
-
+    
     public void CartaEntra(CartaDaCena _cartaEntrando, Transform _casaTransfrom)
     {
         _cartaEntrando.estado.SetEstaAtivada(true); // CARTA ENTROU, ENTÃO ESTÁ ATIVA
@@ -221,13 +213,6 @@ public class Casa : MonoBehaviour
             SetCaseOcupadoOponente(true);
         }
 
-        //Debug.Log(
-    //$"CartaEntra | Carta: {_cartaEntrando.dados.nome} | " +
-            //$"ID: {_cartaEntrando.dados.ID} | " +
-            //$"Casa destino: {GetPosicaoCasa()} | " +
-            //$"Ocupante anterior: {GetIDCartaOcupante()}"
-        //);
-
         SetIDCartaOcupante(_cartaEntrando.dados.ID);
 
         entraESaiCartas.MovimentaCartaParaCasa(_cartaEntrando, _casaTransfrom);
@@ -248,17 +233,19 @@ public class Casa : MonoBehaviour
     {
         if (GetBloquearSaida() == false)
         {
+            if (_cartaSaindo.CompareTag("Bloqueador"))
+                return;
+
+            if(_cartaSaindo.estado.GetEstaAtivada() == false)
+                return;
+
             if (_cartaSaindo == null)
                 return;
 
-            //Debug.Log(
-            //$"CartaSai | Casa: {GetPosicaoCasa()} | " +
-            // $"Carta: {_cartaSaindo.dados.nome} | " +
-            // $"ID da carta: {_cartaSaindo.dados.ID} | " +
-            // $"ID ocupante: {GetIDCartaOcupante()}"
-            // );
+            if (_cartaSaindo.estado.GetCartaEstaRepulsando())
+                return;
 
-            if (_cartaSaindo.estado.GetCartaEstaSendoAtacada() == true)
+            if (_cartaSaindo.estado.GetCartaEstaAvancando())
                 return;
 
             if (GetIDCartaOcupante() != _cartaSaindo.dados.ID)
@@ -285,9 +272,5 @@ public class Casa : MonoBehaviour
         cartaSobreCasa = false;
 
         SetIDCartaOcupante(-1);
-
-        Debug.Log("CARTA : " + _cartaDestruida.dados.nome);
-        Debug.Log("ID DA CARTA : " + _cartaDestruida.dados.ID);
-        Debug.Log("DESOCUPOU A CASA : " + GetPosicaoCasa());
     }
 }

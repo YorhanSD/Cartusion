@@ -14,12 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ataque
   id: 0
   nome: "Colisao C\xF3smica"
-  descricao: 
+  descricao: "A criatura atingida n\xE3o poder\xE1 atacar ou mover-se no proximo
+    turno."
+  regras: 
   especie: Espacial
   imuneReacao: 0
   ignoraCouraca: 0
   nocauteia: 1
-  arremeco: 0
   sangramento: 0
   queimadura: 0
   removeCouraca: 0
+  virose: 0
+  repulsao: 0
+  avancar: 0

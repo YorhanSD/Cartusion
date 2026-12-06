@@ -5,15 +5,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class Baralho : MonoBehaviour
+public class BaralhoJogador : MonoBehaviour
 {
     //LISTAS EXCLUSIVAS PARA CARTAS CLONES
     public List<CartaDaCena> deckJogador = new List<CartaDaCena>();
-
-    [SerializeField] private List<CartaDaCena> cenaTemp = new List<CartaDaCena>();
-    [SerializeField] private List<CartaDaCena> bancoDeCartasSelecionadas = new List<CartaDaCena>();
-    [SerializeField] private List<CartaOriginal> dadosTemp = new List<CartaOriginal>();
-
 
     [SerializeField] UICard uiPrefab;
     [SerializeField] Transform uiParent;
@@ -23,34 +18,28 @@ public class Baralho : MonoBehaviour
 
     public Canvas canvas;
 
-    SalvaJogoPC salvaJogoPC;
+    public DistribuiCartas distribuiCartas;
 
     public int numeroAleatorio;
     public Transform baralhoTransform;
 
-    public void Awake()
+    public void Start()
     {
-        salvaJogoPC = GetComponent<SalvaJogoPC>();
-        bancoCartas = GetComponent<BancoCards>();
         bancoDeAtaques = GetComponent<BancoDeAtaques>();
-        FiltraCartas();
+        distribuiCartas = GetComponent<DistribuiCartas>();
+        bancoCartas = GetComponent<BancoCards>();
     }
-
-    public void FiltraCartas()
+    public void GeraTresCartasAleatorias()
     {
-        SalvaEscolhaPersonagem salvaEscolhaPersonagem = salvaJogoPC.PersonagemSalvo();
-        //Debug.Log($"Personagem escolhido : {salvaEscolhaPersonagem.GetNomePersonagemEscolhido()}");
-
-        for (int i = 0; i < 12; i++)
+        StartCoroutine(CriaTresCartasParaOJogador());
+    }
+    private IEnumerator CriaTresCartasParaOJogador()
+    {
+        for (int i = 0; i < 3; i++)
         {
-            if (cenaTemp[i].dados.especieSelecionada == salvaEscolhaPersonagem.GetEspecieDominante() || cenaTemp[i].dados.especieSelecionada == salvaEscolhaPersonagem.GetEspecieRecessiva())
-            {
-                //Debug.Log($"Especie da Carta : {cenaTemp[i].dados.especieSelecionada}");
-                //Debug.Log($"Especie Dominante : {salvaEscolhaPersonagem.GetEspecieDominante()} e Especie Recessiva : {salvaEscolhaPersonagem.GetEspecieRecessiva()}");
+            yield return new WaitForSeconds(1f);
 
-                bancoDeCartasSelecionadas.Add(cenaTemp[i]);
-               
-            }
+            NumeroAleatorio();
         }
     }
     public void NumeroAleatorio()
@@ -62,7 +51,7 @@ public class Baralho : MonoBehaviour
     public void CriaDuplicata()
     {
         CartaDaCena cartaClone = Instantiate(
-            bancoDeCartasSelecionadas[numeroAleatorio],
+            distribuiCartas.bancoDeCartasSelecionadasPeloJogador[numeroAleatorio],
            baralhoTransform,
            false
 
@@ -71,7 +60,7 @@ public class Baralho : MonoBehaviour
         cartaClone.tag = "Carta Jogador";
 
         CartaRuntime cartaRuntime = new CartaRuntime();
-        cartaRuntime.cartaOriginal = bancoDeCartasSelecionadas[numeroAleatorio].cartaBase; ; 
+        cartaRuntime.cartaOriginal = distribuiCartas.bancoDeCartasSelecionadasPeloJogador[numeroAleatorio].cartaBase; ; 
         cartaRuntime.Inicializar(bancoCartas.contaID);
 
         cartaClone.dados = cartaRuntime;

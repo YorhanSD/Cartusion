@@ -121,7 +121,7 @@ public class CasaTemporaria : MonoBehaviour
             return;
         }
 
-        
+        /*
         if(_ataca.estado.GetCartaEstaAvancando() == true)
         {
             return;
@@ -132,6 +132,7 @@ public class CasaTemporaria : MonoBehaviour
         {
             return;
         }
+        */
 
         casaRetorno.CartaEntra(_ataca, casaRetorno.transform);
 

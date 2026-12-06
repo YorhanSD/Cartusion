@@ -18,10 +18,14 @@ MonoBehaviour:
   especieDominante: 0
   especieRecessiva: 0
   nome: Cacnaipe
+  nomeAtaqueSelecionado: 
   vida: 180
   vidaMaxima: 180
   ataque: 100
-  couraca: 150
+  ataqueOriginal: 100
+  couracaAtual: 150
   couracaMaxima: 150
   reacao: 220
-  lucidez: 150
+  reacaoOriginal: 220
+  patente: '>'
+  ataqueSelecionado_ID: 0

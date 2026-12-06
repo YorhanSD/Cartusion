@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58953c9ef619759468812dcaa27f7d7e, type: 3}
   m_Name: Investida Feroz
   m_EditorClassIdentifier: Assembly-CSharp::Ataque
-  id: 0
+  id: 28
   nome: Investida Feroz
-  descricao: "Se derrotar uma criatura com este ataque, voc\xEA pode atacar de novo."
+  descricao: A carta atingida por este ataque fica sob efeito de [Sangramento].
+  regras: "[Sangramento] : O alvo perde 5 pontos de vida a cada turno, independente
+    se ele tem pontos de coura\xE7a ou n\xE3o."
   especie: Extinto
   imuneReacao: 0
   ignoraCouraca: 0

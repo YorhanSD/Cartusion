@@ -6,9 +6,15 @@ using UnityEngine.SceneManagement;
 public class AtaqueCartasControle : MonoBehaviour
 {
     public TextMeshProUGUI textoEspecieDoAtaque;
+
     public TextMeshProUGUI textoAtaqueI;
+
     public TextMeshProUGUI textoAtaqueNeutro;
+
+    public TextMeshProUGUI textoAtaqueEfeito;
+
     public TextMeshProUGUI nomeCarta;
+
     public GameObject telaAtaques;
     public CartaDaCena cartaPrint;
     private bool abreTela = false;
@@ -20,8 +26,13 @@ public class AtaqueCartasControle : MonoBehaviour
     public void MudaInformacoesDosBotoes()
     {
         textoAtaqueNeutro.text = cartaPrint.listaAtaque[0].nome;
+
         textoEspecieDoAtaque.text = cartaPrint.listaAtaque[1].especie;
+
         textoAtaqueI.text = cartaPrint.listaAtaque[1].nome;
+
+        cartaPrint.listaAtaque[1].AtualizaEfeito();
+        textoAtaqueEfeito.text = cartaPrint.listaAtaque[1].GetEfeitoTexto();
     }
     public void BotaoAtaqueII() //Ataque com o fator espécie
     {

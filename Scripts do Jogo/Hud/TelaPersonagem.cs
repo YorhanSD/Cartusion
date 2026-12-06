@@ -62,7 +62,7 @@ public class TelaPersonagem : MonoBehaviour
 
     public void EspeciesSelecionadas(Personagem _personagem)
     {
-        salvaJogoPC.SalvaPersonagemEscolhido(_personagem.id, _personagem.nome, _personagem.pais,_personagem.elencoRecessivo,_personagem.elencoDominante);
+        salvaJogoPC.SalvaPersonagemEscolhido(_personagem.id, _personagem.nome, _personagem.pais,_personagem.elencoRecessivo,_personagem.elencoDominante,0,1,2,3);
     }
     public void BotaoTudoPronto()
     {

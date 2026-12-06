@@ -33,11 +33,17 @@ public class CartaOriginal: ScriptableObject
 
     public int ataque;
 
+    public int ataqueOriginal;
+
     public int couracaAtual; // quando chega a 0 a criatura recebe 100 % do ataque oponente, em vez de 50 %
                         // diminui em 10 para cada ataque sofrido
     public int couracaMaxima;
 
     public int reacao;  // capacidade de dano que a criatura tem de revidar ao alvo que ataca ela.
+
+    public int reacaoOriginal;
+
+    public string patente;
 
     public int ataqueSelecionado_ID;
     

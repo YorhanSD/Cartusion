@@ -9,12 +9,17 @@ using UnityEngine.EventSystems;
 public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
     public GameObject resetaPosicao;
+
     public CartaDaCena cartaDaCena;
+
+    public CartaDinamicaDaCena cartaDinamica;
+
+    public bool eCartaConsumivel = false;
 
     AtaqueCartasControle ataqueCartasControle;
     SistemaCombate sistemaCombate;
     TrocaLugar trocaLugar;
-    Baralho baralho;
+    BaralhoJogador baralho;
     EntraESaiCartas entraESaiCartas;
 
     private CartaDaCena cartaEncostada;
@@ -36,7 +41,7 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
         ataqueCartasControle = FindObjectOfType<AtaqueCartasControle>();
         entraESaiCartas = FindObjectOfType<EntraESaiCartas>();
         sistemaCombate = FindObjectOfType<SistemaCombate>();
-        baralho = FindObjectOfType<Baralho>();
+        baralho = FindObjectOfType<BaralhoJogador>();
         trocaLugar = FindObjectOfType<TrocaLugar>();
 
         cartaDaCena = GetComponent<CartaDaCena>();
@@ -44,6 +49,7 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
         _canvasGroup = GetComponent<CanvasGroup>();
         canvas = GetComponentInParent<Canvas>();
     }
+    
     public void SetSoltouCarta(bool _soltou)
     {
         soltou = _soltou;
@@ -94,6 +100,16 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
 
         SetSelecinouCarta(false);
 
+        if (cartaDaCena != null)
+        {
+            cartaDaCena.estado.SetEstaAtivada(true);
+        }
+
+        if (cartaDinamica != null)
+        {
+            cartaDinamica.SetCartaDinamicaAtivada(true);
+        }
+
         entraESaiCartas.SetVerificaSeSoltouCarta(GetSoltouCarta());
 
         //Debug.Log("Soltou");
@@ -101,7 +117,15 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (canvas == null || cartaDaCena == null)
+        if(canvas == null) 
+            return;
+
+        if (eCartaConsumivel == true)
+        {
+            _transform.anchoredPosition += eventData.delta / canvas.scaleFactor;
+        }
+
+        if (cartaDaCena == null)
             return;
 
         if (sistemaCombate.travarJogador == false && cartaDaCena.estado.GetMoveuSe() == false)
@@ -126,6 +150,11 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
     }
     public void OnTriggerEnter2D(Collider2D collision)
     {
+        if (this.gameObject.CompareTag("Carta Consumivel"))
+        {
+            return;
+        }
+
         if (collision.gameObject.tag == "Bloqueador" && this.gameObject.CompareTag("Carta Jogador"))
         {
             this.transform.SetParent(resetaPosicao.transform, false);

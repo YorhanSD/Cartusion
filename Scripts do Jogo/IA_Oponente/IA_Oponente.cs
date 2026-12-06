@@ -7,17 +7,16 @@ using UnityEngine.UI;
 
 public class IA_Oponente : MonoBehaviour
 {
-    Baralho_Oponente baralhoOponente;
+    BaralhoOponente baralhoOponente;
 
     IA_MapeamentoDeCases ia_MapeamentoDeCases;
 
     public bool iaPodeAtacar = false;
 
-    [System.Obsolete]
     public void Start()
     {
         ia_MapeamentoDeCases = GetComponent<IA_MapeamentoDeCases>();
-        baralhoOponente = GetComponent<Baralho_Oponente>();
+        baralhoOponente = GetComponent<BaralhoOponente>();
     }
 
     public void ControleDeAcoes()

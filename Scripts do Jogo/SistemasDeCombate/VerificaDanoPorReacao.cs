@@ -4,7 +4,7 @@ public class VerificaDanoPorReacao : MonoBehaviour
 {
     public SistemaCombate sistemaCombate;
     public CasaTemporaria casaTemporaria;
-    ControleDeDano controleDeDano;
+    public ControleDeDano controleDeDano;
 
     void Start()
     {

@@ -23,9 +23,12 @@ public class Personagem : ScriptableObject
     public string pais;
 
     [TextArea(7, 7)]
+
     public string lore;
 
     public string elencoDominante;
 
     public string elencoRecessivo;
+
+    public List<CartaDinamica> listaDeCartaDinamicas;
 }

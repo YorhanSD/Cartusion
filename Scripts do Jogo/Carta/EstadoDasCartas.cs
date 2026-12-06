@@ -18,9 +18,19 @@ public class EstadoDasCartas : MonoBehaviour
 
     [SerializeField] private bool estaAvancando = false;
 
+    [SerializeField] private bool estaRepulsando = false;
+
     public void Start()
     {
         estaCarta = GetComponent<CartaDaCena>();
+    }
+    public void SetCartaEstaRepulsando(bool _repulsando)
+    {
+        estaRepulsando = _repulsando;
+    }
+    public bool GetCartaEstaRepulsando()
+    {
+        return estaRepulsando;
     }
     public void SetCartaEstaAvancando(bool _avancando)
     {

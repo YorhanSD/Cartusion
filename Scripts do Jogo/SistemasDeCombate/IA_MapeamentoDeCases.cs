@@ -12,7 +12,7 @@ public class IA_MapeamentoDeCases : MonoBehaviour
 
     BancoCards bancoCartas;
 
-    Baralho_Oponente baralhoOponente;
+    BaralhoOponente baralhoOponente;
 
     public EntraESaiCartas entraESaiCartas;
 
@@ -24,12 +24,11 @@ public class IA_MapeamentoDeCases : MonoBehaviour
 
     public bool atacou = false;
 
-    [System.Obsolete]
     private void Start()
     {
         entraESaiCartas = GetComponent<EntraESaiCartas>();
 
-        baralhoOponente = GetComponent<Baralho_Oponente>();
+        baralhoOponente = GetComponent<BaralhoOponente>();
 
         bancoCartas = GetComponent<BancoCards>();
 
@@ -271,6 +270,7 @@ public class IA_MapeamentoDeCases : MonoBehaviour
         if (origem == null)
         {
             Debug.LogError($"Não encontrei a casa da carta {carta.dados.ID}");
+
             return;
         }
 

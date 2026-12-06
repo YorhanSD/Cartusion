@@ -27,7 +27,20 @@ public class Cronometro : MonoBehaviour
     {
         tempoTextoJogador.text = tempoJogador.ToString();
         tempoTextoOponente.text = tempoOponente.ToString();
-        
+    }
+
+    public void ResetaCronometroJogador()
+    {
+        tempoJogador = 120;
+        ParaCronometro_Oponente();
+        IniciaCronometro_Jogador();
+    }
+
+    public void ResetaCronometroOponente()
+    {
+        tempoOponente = 120;
+        ParaCronometro_Jogador();
+        IniciaCronometro_Oponente();
     }
 
     public void IniciaCronometro_Jogador()

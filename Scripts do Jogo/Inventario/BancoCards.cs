@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
-public class BancoCards : MonoBehaviour
+public class BancoCards : MonoBehaviour //Este banco recebe todas as cartas que participam de batalhas, ou seja o fluxo de jogo
 {
     //public List<UICard> geralCartaUILista = new List<UICard>();
     public List<CartaRuntime> geralCartaRuntimeLista = new();

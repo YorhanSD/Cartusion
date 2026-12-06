@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58953c9ef619759468812dcaa27f7d7e, type: 3}
   m_Name: "Im\xE3 de Repulsao"
   m_EditorClassIdentifier: Assembly-CSharp::Ataque
-  id: 0
+  id: 9
   nome: "Im\xE3 de Repuls\xE3o"
-  descricao: 
+  descricao: Repele a carta atinginda por este ataque para a casa que ela estava
+    antes, desde que esteja livre.
+  regras: "N\xE3o funciona em cartas que j\xE1 te atacaram."
   especie: Espacial
   imuneReacao: 0
   ignoraCouraca: 0
@@ -24,3 +26,4 @@ MonoBehaviour:
   removeCouraca: 0
   virose: 0
   repulsao: 1
+  avancar: 0

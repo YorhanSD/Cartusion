@@ -91,7 +91,6 @@ public class EntraESaiCartas : MonoBehaviour
     {
         StartCoroutine(MovimentaGradualmente(_cartaEntrando, _casaTransfrom));
     }
-
     IEnumerator MovimentaGradualmente(CartaDaCena carta, Transform casa)
     {
         if (carta == null || casa == null)

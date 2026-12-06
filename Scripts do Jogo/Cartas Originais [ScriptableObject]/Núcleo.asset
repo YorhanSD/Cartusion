@@ -25,4 +25,5 @@ MonoBehaviour:
   couracaAtual: 100
   couracaMaxima: 100
   reacao: 0
+  patente: '>'
   ataqueSelecionado_ID: 0

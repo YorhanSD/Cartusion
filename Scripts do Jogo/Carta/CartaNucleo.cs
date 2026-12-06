@@ -91,6 +91,8 @@ public class CartaNucleo : MonoBehaviour
 
                     CartaDaCena pseudoCartaNucleo = new CartaDaCena();
 
+                    pseudoCartaNucleo = cartaOponente;
+
                     pseudoCartaNucleo.dados.reacao = reacao;
 
                     DanoPorReacaoDoNucleo(cartaOponente, pseudoCartaNucleo);
@@ -127,6 +129,8 @@ public class CartaNucleo : MonoBehaviour
                     cartaJogador.dados.vidaAtual -= reacao;
 
                     CartaDaCena pseudoCartaNucleo = new CartaDaCena();
+
+                    pseudoCartaNucleo = cartaJogador;
 
                     pseudoCartaNucleo.dados.reacao = reacao;
 
@@ -180,11 +184,11 @@ public class CartaNucleo : MonoBehaviour
 
     public void AtualizarUI()
     {
-        barraCouraca.value = couracaAtual;
-        barraCouraca.maxValue = couracaMAX;
-
         barraVida.maxValue = vidaMAX;
         barraVida.value = vidaAtual;
+
+        barraCouraca.maxValue = couracaMAX;
+        barraCouraca.value = couracaAtual;
 
         if (vidaAtualTMPRO != null && vidaMaximaTMPRO != null && couracaAtualTMPRO != null)
         {

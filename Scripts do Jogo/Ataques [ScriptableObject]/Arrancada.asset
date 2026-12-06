@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ataque
   id: 0
   nome: Arrancada
-  descricao: 
+  descricao: "Ao atacar uma carta do oponente. Se a casa anterior a ele estiver desocupada,
+    avance at\xE9 ela."
+  regras: "N\xE3o funcionar\xE1 em cartas aliadas, ou seja, voc\xEA s\xF3 pode ultrapassar
+    criaturas do oponente.\nN\xE3o funciona em cartas que j\xE1 te atacaram."
   especie: Extinto
   imuneReacao: 0
   ignoraCouraca: 0

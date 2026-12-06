@@ -12,15 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58953c9ef619759468812dcaa27f7d7e, type: 3}
   m_Name: Penas Ardentes
   m_EditorClassIdentifier: Assembly-CSharp::Ataque
-  id: 0
+  id: 30
   nome: Penas Ardentes
-  descricao: 'Deixa o alvo atingido sob o efeito de [Queimadura]'
+  descricao: Deixa o alvo atingido sob o efeito de [Queimadura].
+  regras: "[Queimadura] : O alvo perde 10 pontos de coura\xE7a, se n\xE3o ouver coura\xE7a,
+    o alvo perde 5 pontos de vida em cada turno."
   especie: Celestial
   imuneReacao: 0
   ignoraCouraca: 0
   nocauteia: 0
-  arremeco: 0
   sangramento: 0
   queimadura: 1
   removeCouraca: 0
-  fraqueza: 0
+  virose: 0
+  repulsao: 0
+  avancar: 0

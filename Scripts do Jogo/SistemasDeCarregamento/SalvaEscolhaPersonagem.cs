@@ -12,6 +12,37 @@ public class SalvaEscolhaPersonagem
     private string especieRecessiva;
     private string especieDominante;
 
+    private int primeiraCarta;
+    private int segundaCarta;
+    private int terceiraCarta;
+    private int quartaCarta;
+
+    //public Personagem personagem;
+
+    public void SetPrimeiraCarta(int _primeiraCarta)
+    {
+        primeiraCarta = _primeiraCarta;
+    }
+    public int GetPrimeiraCarta() {  return primeiraCarta; }
+
+    public void SetSegundaCarta(int _segundaCarta)
+    {
+        segundaCarta = _segundaCarta;
+    }
+    public int GetSegundaCarta() { return segundaCarta; }
+
+    public void SetTerceiraCarta(int _terceiraCarta)
+    {
+        terceiraCarta = _terceiraCarta;
+    }
+    public int GetTerceiraCarta() { return terceiraCarta; }
+
+    public void SetQuartaCarta(int _quartaCarta)
+    {
+        quartaCarta = _quartaCarta;
+    }
+    public int GetQuartaCarta() { return quartaCarta; }
+
     public void SetEspecieDominente(string _especieDominante)
     {
         especieDominante = _especieDominante;

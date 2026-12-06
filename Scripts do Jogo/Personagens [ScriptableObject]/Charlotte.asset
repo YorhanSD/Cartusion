@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Charlotte
   m_EditorClassIdentifier: Assembly-CSharp::Personagem
   id: 4
+  eOponente: 0
   fotoPersonagem: {fileID: 0}
   nome: Charlotte
   sobrinome: Gears
@@ -20,10 +21,15 @@ MonoBehaviour:
   profissao: "Mec\xE2nica"
   pais: Inglaterra
   lore: "Charlotte, tem um p\xE9ssimo temperamento e isso se deve \xE0 sua rela\xE7\xE3o
-    com seu pai, Phillip Gears .Ele a treinou desde muito pequena para que ela se
+    com seu pai, Phillip Gears. Ele a treinou desde muito pequena para que ela se
     tornasse a melhor, como um dia ele j\xE1 havia sido. Com um r\xEDgido treinamento
     e privada de qualquer divers\xE3o, ela desenvolveu incriveis habilidades e bastante
     raiva de seu pai. J\xE1 mais velha, Charlotte abandonou o treinamento e seguiu
     seu pr\xF3prio caminho, escondendo seu parentesco de todos."
   elencoDominante: 0
   elencoRecessivo: 0
+  listaDeCartaDinamicas:
+  - {fileID: 11400000, guid: c8b378e1603f0c8429e40906e577565c, type: 2}
+  - {fileID: 11400000, guid: 7211e4ef403898345992c815ae020e18, type: 2}
+  - {fileID: 11400000, guid: 5c7cb37f6dc18a0488e8d4671cec1573, type: 2}
+  - {fileID: 11400000, guid: 0b6e8c827c15f1b4cbae27190aa5359b, type: 2}

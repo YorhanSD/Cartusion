@@ -21,8 +21,11 @@ MonoBehaviour:
   nomeAtaqueSelecionado: 
   vida: 60
   vidaMaxima: 60
-  ataque: 50
-  couracaAtual: 40
-  couracaMaxima: 40
+  ataque: 40
+  ataqueOriginal: 40
+  couracaAtual: 50
+  couracaMaxima: 50
   reacao: 50
+  reacaoOriginal: 50
+  patente: '>'
   ataqueSelecionado_ID: 0
