@@ -5,7 +5,7 @@ using System.Collections;
 public class PainelDano : MonoBehaviour
 {
     [SerializeField] TMP_Text textoDano;
-    [SerializeField] TMP_Text textoEfeitoNegativo;
+    [SerializeField] TMP_Text textoDoEfeitoNegativo;
 
     public void MostrarDano(int dano)
     {
@@ -14,7 +14,7 @@ public class PainelDano : MonoBehaviour
     }
     public void MostrarEfeito(string efeito)
     {
-        textoEfeitoNegativo.text = efeito;
+        textoDoEfeitoNegativo.text = efeito;
         StartCoroutine(Intervalo());
     }
 

@@ -8,27 +8,17 @@ public class SistemaCombate : MonoBehaviour
 {
     //MONOBEHAVIOUR NÃO PODE SER CRIADO COM NEW
 
-    BancoCards bancoCartas;
-    BancoDeAtaques bancoDeAtaques;
-
-    public EntraESaiCartas entraESaiCartas;
-
-    [SerializeField] private ControlaTurnos controlaTurnos;
-
-    IA_MapeamentoDeCases ia_MapeamentoDeCases;
-
-    public ControlePontos controlePontos;
-
     public bool travarJogador = false;
-
+    public BancoCards bancoCartas;
+    public BancoDeAtaques bancoDeAtaques;
+    public EntraESaiCartas entraESaiCartas;
+    public ControlaTurnos controlaTurnos;
+    public IA_MapeamentoDeCases ia_MapeamentoDeCases;
+    public ControleDeCreditos controleDeCreditos;
     public CasaTemporaria casaTemporaria;
-
     public ControleDeDano controleDeDano;
-
     public VerificaDanoPorReacao verificaDanoPorReacao;
-
     public VerificaCouraca verificaCouraca;
-
     public TurnoOponente turnoOponente;
 
     
@@ -40,21 +30,21 @@ public class SistemaCombate : MonoBehaviour
 
         controleDeDano = GetComponent<ControleDeDano>();
 
-        casaTemporaria = GetComponent<CasaTemporaria>();
+        casaTemporaria = FindFirstObjectByType<CasaTemporaria>();
 
-        entraESaiCartas = GetComponent<EntraESaiCartas>();
+        entraESaiCartas = FindFirstObjectByType<EntraESaiCartas>();
 
-        bancoCartas = GetComponent<BancoCards>();
+        bancoCartas = FindFirstObjectByType<BancoCards>();
 
-        controlaTurnos = GetComponent<ControlaTurnos>();
+        controlaTurnos = FindFirstObjectByType<ControlaTurnos>();
 
-        ia_MapeamentoDeCases = GetComponent<IA_MapeamentoDeCases>();
+        ia_MapeamentoDeCases = FindFirstObjectByType<IA_MapeamentoDeCases>();
 
-        bancoDeAtaques = GetComponent<BancoDeAtaques>();
+        bancoDeAtaques = FindFirstObjectByType<BancoDeAtaques>();
 
-        turnoOponente = GetComponent<TurnoOponente>();
+        turnoOponente = FindFirstObjectByType<TurnoOponente>();
 
-        //controlePontos = FindObjectOfType<ControlePontos>();
+        controleDeCreditos = FindFirstObjectByType<ControleDeCreditos>();
     }
 
     public void UmContraUm(int IDDefensor, int IDAtacante)
@@ -133,6 +123,11 @@ public class SistemaCombate : MonoBehaviour
                 efeito.SetPerfuraCouraca(true);
             }
 
+            if (ataque.iluminar)
+            {
+                efeito.SetIluminado(true);
+            }
+
             break;
         }
     }
@@ -164,7 +159,7 @@ public class SistemaCombate : MonoBehaviour
 
                 Debug.Log($"{atacante.dados.nome} nocauteou {defensor.dados.nome}");
 
-                controleDeDano.CriaPainelEfeitoDoAtaque(defensor.gameObject.transform, "Nocauteada");
+                controleDeDano.CriaPainelEfeitoDoAtaque(defensor.gameObject.transform, "Nocauteada"); // Feedback Visual
             }
 
             if (ataque.queimadura)
@@ -257,6 +252,8 @@ public class SistemaCombate : MonoBehaviour
             casaTemporaria.ConfereOResultadoDaBatalha(_ataca, _defende);
 
             // REMOVE defensor
+
+            controleDeCreditos.VerificaSeECartaDoJogadorOUOponente(_defende); //Verifica de quem é a carta e adiciona os créditos
 
             bancoCartas.geralCartaRuntimeLista.Remove(_defende.dados);
             bancoCartas.geralCartaCenaLista.Remove(_defende);

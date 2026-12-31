@@ -9,13 +9,7 @@ public class BaralhoDeCartasConsumiveisDoJogador : MonoBehaviour
     //[SerializeField] private List<CartaDaCena> cenaTemp = new List<CartaDaCena>();
     [SerializeField] private List<CartaDinamicaDaCena> bancoDeCartasSelecionadas = new List<CartaDinamicaDaCena>();
 
-
-    [SerializeField] UICard uiPrefab;
-    [SerializeField] Transform uiParent;
-
     BancoCartasDinamicas bancoCartasDinamicas;
-
-    public Canvas canvas;
 
     SalvaJogoPC salvaJogoPC;
 

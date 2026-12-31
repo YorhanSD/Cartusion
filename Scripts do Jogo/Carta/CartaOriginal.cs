@@ -10,11 +10,12 @@ public class CartaOriginal: ScriptableObject
 {
     public int ID;
 
+    public string tipoCarta;
     public string funcao; // Finalizador / Articulador / Sustentador / Punidor / Combatente / Guardiao
 
     public enum Especies // Espacial / Angelical / Tenebroso / Extinto
     {
-        Celestial, Espacial, Extinto, Tenebroso
+        Neutro, Celestial, Espacial, Extinto, Tenebroso
     };
 
     public Especies especie;

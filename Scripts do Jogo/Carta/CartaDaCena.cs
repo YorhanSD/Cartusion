@@ -4,12 +4,15 @@ using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class CartaDaCena : MonoBehaviour
 {
     public List<Ataque> listaAtaque = new List<Ataque>();
-
+    public List<Habilidade> listaHabilidade = new List<Habilidade>();
+    public Image fundoCarta;
     public int printID;
+    public string printTipo;
     public string printEspecie;
     public string printNome;
     public string printNomeAtaqueSelecionado;
@@ -42,7 +45,6 @@ public class CartaDaCena : MonoBehaviour
 
     [SerializeField] private Transform uiParent;
 
-    [System.Obsolete]
     void Awake()
     {
         aplicaEfeitoDoAtaque = GetComponent<AplicaEfeitoDoAtaque>();
@@ -74,6 +76,7 @@ public class CartaDaCena : MonoBehaviour
     public void PrintaDados(CartaRuntime _cartaRuntime)
     {
         printID = _cartaRuntime.ID;
+        printTipo = _cartaRuntime.tipoCarta;
         printEspecie = _cartaRuntime.especieSelecionada;
         printNome = _cartaRuntime.nome;
         printVidaMaxima = _cartaRuntime.vidaMaxima;

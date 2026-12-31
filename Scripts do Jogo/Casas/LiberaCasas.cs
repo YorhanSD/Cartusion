@@ -10,10 +10,9 @@ public class LiberaCasas : MonoBehaviour
     //Bloqueador bloqueador;
     public GameObject[] bloqueadores;
 
-    [System.Obsolete]
     void Start()
     {
-        ia_MapeamentoDeCases = GetComponent<IA_MapeamentoDeCases>();
+        ia_MapeamentoDeCases = FindFirstObjectByType<IA_MapeamentoDeCases>();
         //bloqueador = FindObjectOfType<Bloqueador>();
     }
     public void Liberar(int posicaoCasa)

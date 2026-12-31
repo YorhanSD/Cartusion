@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4a6b1ba9dc5c2142bb9391daac3af0c, type: 3}
+  m_Name: Na Linha de Frente !
+  m_EditorClassIdentifier: Assembly-CSharp::Habilidade
+  id: 0
+  nomeHabilidade: Na Linha de Frente !
+  tipoDeDuracao: "At\xE9 o final do pr\xF3ximo turno"
+  preco: 0
+  descricao: "Todo o dano que seria sofrido por suas criaturas, ser\xE1 tranferido
+    para a vida desta criatura."
+  regras: "Somente danos sofridos a vida dessas criaturas.\nTodo o dano ser\xE1 transferido
+    para a vida, independente se a criatura ter pontos de coura\xE7a.\nDanos de Efeito
+    ou a Coura\xE7a, n\xE3o ser\xE3o contabilizados."
+  condicao: 
+  imuneEstatistica: 0
+  reduzEstatistica: 0
+  aumentaEstatistica: 0
+  recuperaEstatistica: 0
+  aplicaEfeito: 0
+  removeEfeito: 0
+  converteDano: 0
+  transfereDano: 1

@@ -9,8 +9,10 @@ public class TurnoResetaCartas : MonoBehaviour
     void Start()
     {
         aplicaEfeitosDoTurnoSeguinte = GetComponent<AplicaEfeitosDoTurnoSeguinte>();
-        ia_MapeamentoDeCases = GetComponent<IA_MapeamentoDeCases>();
-        bancoCartas = GetComponent<BancoCards>();
+
+        ia_MapeamentoDeCases = FindFirstObjectByType<IA_MapeamentoDeCases>();
+
+        bancoCartas = FindFirstObjectByType<BancoCards>();
     }
     public void TiraOsEfeitosDosAtaques()
     {

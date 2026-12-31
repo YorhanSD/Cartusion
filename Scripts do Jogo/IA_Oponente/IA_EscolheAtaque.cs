@@ -4,17 +4,18 @@ public class IA_EscolheAtaque : MonoBehaviour
 {
     public BaralhoOponente baralho_Oponente;
     public BaralhoDeCartasDefensivasDoOponente baralhoDeCartasDefensivasDoOponente;
-    SistemaCombate sistemaCombate;
+    public SistemaCombate sistemaCombate;
 
     void Start()
     {
-        baralho_Oponente = GetComponent<BaralhoOponente>();
-        sistemaCombate = GetComponent<SistemaCombate>();
-        baralhoDeCartasDefensivasDoOponente = GetComponent<BaralhoDeCartasDefensivasDoOponente>();
+        baralho_Oponente = FindFirstObjectByType<BaralhoOponente>();
+        sistemaCombate = FindFirstObjectByType<SistemaCombate>();
+        baralhoDeCartasDefensivasDoOponente = FindFirstObjectByType<BaralhoDeCartasDefensivasDoOponente>();
     }
     public void SetEscolheAtaqueDaCarta(CartaDaCena _carta)
     {
         _carta.listaAtaque[1].SetAtaqueAtivado(true);
+
         _carta.dados.nomeAtaqueSelecionado = _carta.listaAtaque[1].nome;
         sistemaCombate.AplicaEfeitosNoAtacante(_carta);
         _carta.uiCarta.AtualizarUI(_carta.dados);

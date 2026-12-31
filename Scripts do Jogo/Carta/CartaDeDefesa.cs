@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Nova Carta Defensiva", menuName = "Carta Defensiva/Carta Defensiva Original")]
+//[CreateAssetMenu(fileName = "Nova Carta Defensiva", menuName = "Carta Defensiva/Carta Defensiva Original")]
 public class CartaDeDefesa : ScriptableObject
 {
     public int id;

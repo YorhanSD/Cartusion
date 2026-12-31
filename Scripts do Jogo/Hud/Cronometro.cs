@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class Cronometro : MonoBehaviour
 {
+    public Regras_Jogo regrasJogo;
     public float tempoJogador;
     public TextMeshProUGUI tempoTextoJogador;
     public float tempoOponente;
@@ -17,21 +18,19 @@ public class Cronometro : MonoBehaviour
 
     void Start()
     {
+        // "FindFirstObjectByType" serve apenas para scripts unicos em cena
+        regrasJogo = FindFirstObjectByType<Regras_Jogo>();
+
         tempoJogador = 120;
         tempoOponente = 120;
 
         IniciaCronometro_Jogador();
     }
 
-    void Update()
-    {
-        tempoTextoJogador.text = tempoJogador.ToString();
-        tempoTextoOponente.text = tempoOponente.ToString();
-    }
-
     public void ResetaCronometroJogador()
     {
         tempoJogador = 120;
+
         ParaCronometro_Oponente();
         IniciaCronometro_Jogador();
     }
@@ -79,8 +78,11 @@ public class Cronometro : MonoBehaviour
         while (tempoJogador > 0)
         {
             yield return new WaitForSeconds(1f);
+            tempoTextoJogador.text = tempoJogador.ToString();
             tempoJogador--;
         }
+
+        JogadorEstorouOTempo();
     }
 
     public IEnumerator TemporizadorOponente()
@@ -88,7 +90,14 @@ public class Cronometro : MonoBehaviour
         while (tempoOponente > 0)
         {
             yield return new WaitForSeconds(1f);
+            tempoTextoOponente.text = tempoOponente.ToString();
             tempoOponente--;
         }
+    }
+
+    public void JogadorEstorouOTempo() // Se o jogador estourar o tempo, ele perde
+    {
+        regrasJogo.PerdeuPorFaltaDeTempo();
+        regrasJogo.ChamaTelaDeDerrota();
     }
 }

@@ -17,7 +17,7 @@ public class BancoCartasDefensivas : MonoBehaviour // Este banco serve apenas pa
     {
         for (int i = 0; i < numeroTotalDeCartasAtualmente; i++)
         {
-            geralCartaDefesaLista[i].SetIDCartaDefensiva(contaID); // O id daqui serve para o jogador escolher a carta, e depois essa mesma carta ser filtrada no banco de cartas selecionadas
+            geralCartaDefesaLista[i].SetIDCartaDefensiva(contaID); // O id daqui serve para o jogador escolher a carta, e depois essa mesma carta pode ser filtrada no banco de cartas selecionadas
 
             contaID++;
         }

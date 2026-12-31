@@ -5,24 +5,16 @@ public class BaralhoOponente : MonoBehaviour
 {
     //LISTAS EXCLUSIVAS PARA CARTAS CLONES
     public List<CartaDaCena> deckOponente = new List<CartaDaCena>();
-
-    //[SerializeField] private List<CartaOriginal> dadosTemp = new List<CartaOriginal>();
-
     [SerializeField] UICard uiPrefab;
     [SerializeField] Transform uiParent;
-
     public IA_EscolheAtaque ia_escolheAtaque;
     public IA_DefinePosicaoDasCartas ia_DefinePosicaoDasCartas;
-
     public DistribuiCartas distribuiCartas;
-
     public SalvaJogoPC salvaJogoPC;
     public BancoCards bancoCartas;
     public BancoDeAtaques bancoDeAtaques;
-
     public Canvas canvas;
     public int numeroAleatorio;
-    //public int casaReferenciaDeMaiorPosicao = 15;
     public Transform casaTransform;
 
     public void Awake()

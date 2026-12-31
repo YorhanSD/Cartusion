@@ -15,39 +15,61 @@ public class VerificaDanoPorReacao : MonoBehaviour
 
     public bool AtaqueDaCartaPermiteDanoPorReacao(CartaDaCena _cartaAtacante)
     {
-        foreach (Ataque ataque in _cartaAtacante.listaAtaque)
+        for (int i = _cartaAtacante.listaAtaque.Count - 1; i >= 0; i--)
         {
-            if(ataque.GetAtaqueAtivado() == true && _cartaAtacante.aplicaEfeitoDoAtaque.GetImuneReacao() == true)
+            Ataque _ataque = _cartaAtacante.listaAtaque[i];
+
+            if (_ataque.GetAtaqueAtivado() == false)
+                continue;
+
+            if (_ataque.GetAtaqueAtivado() == true && _cartaAtacante.aplicaEfeitoDoAtaque.GetImuneReacao() == true)
             {
-                Debug.Log($"A carta : {_cartaAtacante.dados.nome} com seu Ataque: {ataque.nome} possuí proteção contra a reação da carta adversária");
+                Debug.Log($"A carta : {_cartaAtacante.dados.nome} com seu Ataque: {_ataque.nome} possuí proteção contra a reação da carta adversária");
                 return false;
             }
+            else
+            {
+                return true;
+            }
         }
 
-        return false;
+        return true;
     }
 
-    public bool DanoPorReacao(CartaDaCena _ataca, CartaDaCena _defende)
+    public bool DanoPorReacao(CartaDaCena _cartaAtacante, CartaDaCena _defende)
     {
-        AtaqueDaCartaPermiteDanoPorReacao(_ataca);
+        if (_cartaAtacante == null || _defende == null)
+            return false;
 
-        if (_ataca.dados.vidaAtual > 0 && _ataca.dados.couracaAtual <= 0)
+        if (!AtaqueDaCartaPermiteDanoPorReacao(_cartaAtacante))
+            return false;
+
+        if (_cartaAtacante.dados.vidaAtual > 0 &&
+            _cartaAtacante.dados.couracaAtual <= 0)
         {
-            _ataca.dados.vidaAtual -= _defende.dados.reacao;
+            _cartaAtacante.dados.vidaAtual -= _defende.dados.reacao;
 
-            controleDeDano.CriaPainelDano(_ataca.gameObject.transform, _defende.dados.reacao);
+            controleDeDano.CriaPainelDano(
+                _cartaAtacante.transform,
+                _defende.dados.reacao
+            );
 
-            controleDeDano.CriaPainelEfeitoDoAtaque(_ataca.gameObject.transform, "Reação");
+            controleDeDano.CriaPainelEfeitoDoAtaque(
+                _cartaAtacante.transform,
+                "Reação"
+            );
 
-            if (_ataca.dados.vidaAtual <= 0 && _ataca != null)
+            Debug.Log($"Atacante: {_cartaAtacante.dados.nome} sofre: {_defende.dados.reacao} de Dano de Reação da Carta: {_defende.dados.nome}");
+
+            if (_cartaAtacante.dados.vidaAtual <= 0)
             {
-                sistemaCombate.VerificaMortePorReacao(_ataca);
+                sistemaCombate.VerificaMortePorReacao(_cartaAtacante);
+                return true;
             }
 
-            _ataca.uiCarta.AtualizarUI(_ataca.dados);
-
-            Debug.Log($"Atacante: {_ataca.dados.nome} sofre: {_defende.dados.reacao} de Dano de Reação da Carta: {_defende.dados.nome}");
+            _cartaAtacante.uiCarta.AtualizarUI(_cartaAtacante.dados);
         }
+
         return true;
     }
 }

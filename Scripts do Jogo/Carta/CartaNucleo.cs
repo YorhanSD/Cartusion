@@ -101,7 +101,7 @@ public class CartaNucleo : MonoBehaviour
 
                     if(vidaAtual <= 0)
                     {
-                        regrasJogo.AtivaTela_Derrota();
+                        //regrasJogo.AtivaTela_Derrota();
                     }
                 }
 
@@ -140,7 +140,7 @@ public class CartaNucleo : MonoBehaviour
 
                     if (vidaAtual <= 0)
                     {
-                        regrasJogo.AtivaTela_Vitoria();
+                        //regrasJogo.AtivaTela_Vitoria();
                     }
                 }
 

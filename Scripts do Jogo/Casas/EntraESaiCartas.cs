@@ -19,12 +19,11 @@ public class EntraESaiCartas : MonoBehaviour
     private CartaDaCena cartaDefende;
     private CartaDaCena cartaAtaca;
 
-    [System.Obsolete]
     private void Start()
     {
         ia_MapeamentoDeCases = GetComponent<IA_MapeamentoDeCases>();
         casaTemporaria = GetComponent<CasaTemporaria>();
-        trocaLugar = GetComponent<TrocaLugar>();
+        //trocaLugar = GetComponent<TrocaLugar>();
         sistemaCombate = GetComponent<SistemaCombate>();
         liberaCasas = GetComponent<LiberaCasas>();
         mapeamentoJogador = GetComponent<Mapeamento_Jogador>();

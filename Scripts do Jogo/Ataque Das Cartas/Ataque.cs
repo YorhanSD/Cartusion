@@ -34,7 +34,13 @@ public class Ataque : ScriptableObject
 
     public bool repulsao;
 
+    public bool reposicionar;
+
     public bool avancar;
+
+    public bool iluminar;
+
+    public bool encantar;
 
     private bool ataqueAtivado;
 
@@ -80,6 +86,11 @@ public class Ataque : ScriptableObject
         if (avancar == true)
         {
             SetGuardarTextoEfeito("Ultrapassa o Oponente");
+        }
+
+        if (iluminar == true)
+        {
+            SetGuardarTextoEfeito("Remove Efeitos");
         }
     }
     public void SetGuardarTextoEfeito(string _textoEfeito)

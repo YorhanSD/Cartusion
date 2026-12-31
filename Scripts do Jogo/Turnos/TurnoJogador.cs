@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class TurnoJogador : MonoBehaviour
 {
-    private bool turnoJogador;
+    [SerializeField] private bool turnoJogador;
+    public SistemaCombate sistemaDeCombate;
     public InicioDeJogo inicioDeJogo;
     public TurnoResetaCartas turnoResetaCartas;
-    public SistemaCombate sistemaDeCombate;
     public ControlaTurnos controlaTurno;
     public FluxoDeJogo fluxoDeJogo;
     
     void Start()
     {
+        sistemaDeCombate = FindFirstObjectByType<SistemaCombate>();
         inicioDeJogo = GetComponent<InicioDeJogo>();
         turnoResetaCartas = GetComponent<TurnoResetaCartas>();
-        sistemaDeCombate = GetComponent<SistemaCombate>();
         controlaTurno = GetComponent<ControlaTurnos>();
         fluxoDeJogo = GetComponent<FluxoDeJogo>();
     }
@@ -29,10 +29,9 @@ public class TurnoJogador : MonoBehaviour
     {
         Debug.Log("Turno do Oponente");
 
-        controlaTurno.AtualizaNumeroTurno(1);
-        controlaTurno.AtualizaTextoTurno();
+        controlaTurno.RegistraNovoTurno();
 
-        if (inicioDeJogo.GetJogadorComecou() == false && inicioDeJogo.GetOponenteComecou() == false) // Impede que o jogador compre outra carta no turno em que ele começar
+        if (controlaTurno.GetTurnoAtual() >= 3) // Impede que o jogador compre outra carta no turno em que ele começar
         {
             fluxoDeJogo.ControleDeFluxoJogador();
         }

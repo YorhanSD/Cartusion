@@ -15,6 +15,7 @@ public class AplicaEfeitoDoAtaque : MonoBehaviour
     [SerializeField] private bool repelido;
     [SerializeField] private bool imuneReacao;
     [SerializeField] private bool avancar;
+    [SerializeField] private bool iluminado;
 
     public void Start()
     {
@@ -108,6 +109,14 @@ public class AplicaEfeitoDoAtaque : MonoBehaviour
     public bool GetRepelido()
     {
         return repelido;
+    }
+    public void SetIluminado(bool _iluminado)
+    {
+        iluminado = _iluminado;
+    }
+    public bool GetIluminado()
+    {
+        return iluminado;
     }
    
 }

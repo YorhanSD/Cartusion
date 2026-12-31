@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic; //Serve para usar listas
 using UnityEngine;
+using UnityEngine.UI;
 
 public class IA_DefinePosicaoDasCartas : MonoBehaviour
 {
@@ -37,13 +38,19 @@ public class IA_DefinePosicaoDasCartas : MonoBehaviour
         {
             yield return new WaitForSeconds(1f);
 
-            AchaCasasVazias();
+            if (!AchaCasasVazias())
+            {
+                Debug.Log("Não existem casas disponíveis para distribuir as cartas.");
+                yield break;
+            }
 
             baralhoOponente.SorteiaNumeroAleatorio();
 
             CartaDaCena cartaClone = Instantiate(distribuiCartas.bancoDeCartasSelecionadasPeloOponente[baralhoOponente.numeroAleatorio], casaVazia.transform, false);
 
             cartaClone.tag = "Carta Oponente";
+
+            cartaClone.fundoCarta.color = new Color32(220, 20, 60, 255); //Crimson
 
             cartaClone.estado.SetEstaAtivada(true);
 
@@ -54,7 +61,11 @@ public class IA_DefinePosicaoDasCartas : MonoBehaviour
     }
     public void DefinePosicaoDaCartaDefensiva()
     {
-        AchaCasasVazias(); // Procura por casas vazias
+        if (!AchaCasasVazias()) //Procura por cartas vazias
+        {
+            Debug.Log("Não existem casas disponíveis para a carta defensiva.");
+            return;
+        }
 
         CartaDeDefesaDaCena _cartaClone = Instantiate(baralhoDeCartasDefensivas.bancoDeCartasSelecionadas[0], casaVazia.transform, false);
 
@@ -82,7 +93,11 @@ public class IA_DefinePosicaoDasCartas : MonoBehaviour
     }
     public void DefinePosicaoUmaCarta()
     {
-        AchaCasasVazias(); // Procura por casas vazias
+        if (!AchaCasasVazias()) // Procura por casas vazias
+        {
+            Debug.Log("Não existem casas disponíveis para criar uma carta.");
+            return;
+        }
 
         baralhoOponente.SorteiaNumeroAleatorio();
 
@@ -96,22 +111,26 @@ public class IA_DefinePosicaoDasCartas : MonoBehaviour
 
         baralhoOponente.CriaDuplicata(cartaClone);
     }
-    public void AchaCasasVazias()
+    public bool AchaCasasVazias()
     {
         for (int i = casesOponente.Count - 1; i >= 0; i--)
         {
             Casa _casaEscolhida = casesOponente[i];
 
-            if (_casaEscolhida.GetCaseOcupadoJogador() == true || _casaEscolhida.GetCaseOcupadoOponente() == true)
+            if (_casaEscolhida == null)
+                continue;
+
+            if (_casaEscolhida.GetCaseOcupadoJogador() ||
+                _casaEscolhida.GetCaseOcupadoOponente())
             {
                 continue;
             }
-            else
-            {
-                casaVazia = _casaEscolhida;
 
-                break;
-            }
+            casaVazia = _casaEscolhida;
+
+            return true;
         }
+
+        return false;
     }
 }

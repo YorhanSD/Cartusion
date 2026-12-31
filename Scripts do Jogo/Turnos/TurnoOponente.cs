@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TurnoOponente : MonoBehaviour
 {
-    private bool turnoOponente;
+    [SerializeField] private bool turnoOponente;
     public InicioDeJogo inicioDeJogo;
     public TurnoResetaCartas turnoResetaCartas;
     public ControlaTurnos controlaTurno;
@@ -27,15 +27,11 @@ public class TurnoOponente : MonoBehaviour
 
         SetTurnoOponente(true);
 
-        if (inicioDeJogo.GetOponenteComecou() == false && inicioDeJogo.GetJogadorComecou() == false) // Impede que o oponente compre outra carta no turno em que ele começar
+        controlaTurno.RegistraNovoTurno();
+
+        if (controlaTurno.GetTurnoAtual() >= 3) // Impede que o oponente compre outra carta no turno em que ele começar
         {
             inicioDeJogo.fluxoDeJogo.ControleDeFluxoOponente();
-        }
-
-        if (inicioDeJogo.GetOponenteComecou() == false)
-        {
-            controlaTurno.AtualizaNumeroTurno(1);
-            controlaTurno.AtualizaTextoTurno();
         }
 
         Cursor.visible = false;

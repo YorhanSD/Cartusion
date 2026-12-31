@@ -14,8 +14,11 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
 
     public CartaDinamicaDaCena cartaDinamica;
 
+    public HabilidadeCartasControle habilidadeCartasControle;
+
     public bool eCartaConsumivel = false;
 
+    HudTelaAtaqueHabilidade hudTelaAtaqueHabilidade;
     AtaqueCartasControle ataqueCartasControle;
     SistemaCombate sistemaCombate;
     TrocaLugar trocaLugar;
@@ -32,17 +35,17 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
     [SerializeField] private bool encostouEmOutraCarta = false;
 
     private Canvas canvas;
-
-    [System.Obsolete]
     void Awake()
     {
         //NÃO PODEMOS USAR FINDOBJECTOFTYPE PARA OBJETOS QUE SERÃO INSTANCIADOS
 
-        ataqueCartasControle = FindObjectOfType<AtaqueCartasControle>();
-        entraESaiCartas = FindObjectOfType<EntraESaiCartas>();
-        sistemaCombate = FindObjectOfType<SistemaCombate>();
-        baralho = FindObjectOfType<BaralhoJogador>();
-        trocaLugar = FindObjectOfType<TrocaLugar>();
+        hudTelaAtaqueHabilidade = FindFirstObjectByType<HudTelaAtaqueHabilidade>();
+        ataqueCartasControle = FindFirstObjectByType<AtaqueCartasControle>();
+        entraESaiCartas = FindFirstObjectByType<EntraESaiCartas>();
+        sistemaCombate = FindFirstObjectByType<SistemaCombate>();
+        baralho = FindFirstObjectByType<BaralhoJogador>();
+        trocaLugar = FindFirstObjectByType<TrocaLugar>();
+        habilidadeCartasControle = FindFirstObjectByType<HabilidadeCartasControle>();
 
         cartaDaCena = GetComponent<CartaDaCena>();
         _transform = GetComponent<RectTransform>();
@@ -135,6 +138,11 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
     }
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            hudTelaAtaqueHabilidade.FechaTelaAtaqueHabilidade();
+        }
+
         if (eventData.button == PointerEventData.InputButton.Right)
         {
             if (cartaDaCena == null)
@@ -145,7 +153,9 @@ public class MoveCarta : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, 
 
             ataqueCartasControle.RecebeInformacoesDaCarta(cartaDaCena);
 
-            ataqueCartasControle.TelaAtaques();
+            habilidadeCartasControle.RecebeInformacoesDaCarta();
+
+            hudTelaAtaqueHabilidade.AbreTelaAtaqueHabilidade();
         }
     }
     public void OnTriggerEnter2D(Collider2D collision)

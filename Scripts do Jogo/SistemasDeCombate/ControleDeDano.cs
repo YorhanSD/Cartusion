@@ -30,7 +30,7 @@ public class ControleDeDano : MonoBehaviour
 
     public void ChecaEspecie(CartaDaCena ataca, CartaDaCena defende)
     {
-        if (ataca.listaAtaque[0].GetAtaqueAtivado() == true && ataca.listaAtaque[0].GetAtaqueAtivado()) //ATAQUE NEUTRO
+        if (ataca.listaAtaque[0].GetAtaqueAtivado() == true && ataca.listaAtaque[0].especie == "Neutro") //ATAQUE NEUTRO
         {
             defende.dados.vidaAtual -= ataca.dados.ataqueAtual;
 

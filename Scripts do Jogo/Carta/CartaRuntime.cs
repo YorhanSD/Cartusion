@@ -5,6 +5,7 @@ using UnityEngine;
 public class CartaRuntime
 {
     public int ID;
+    public string tipoCarta;
     public string especieSelecionada;
     public string nome;
     public string nomeAtaqueSelecionado;
@@ -28,6 +29,7 @@ public class CartaRuntime
         //ID vem de fora
 
         this.ID = ID;
+        tipoCarta = cartaOriginal.tipoCarta;
         especieSelecionada = cartaOriginal.especie.ToString();
         nome = cartaOriginal.nome;
         ataqueAtual = cartaOriginal.ataque;
